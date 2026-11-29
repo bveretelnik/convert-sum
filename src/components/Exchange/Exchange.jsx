@@ -9,9 +9,10 @@ import ExchangeList from './ExchangeList.jsx';
 import ExchangeDate from './ExchangeDate.jsx';
 import Card from '../Card/Card.jsx';
 import SubTitle from '../NumberConverter/SubTitle/SubTitle.jsx';
+import { getLocalDate } from '../../heplers/getLocalDate.js';
 
 const Exchange = () => {
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState(getLocalDate);
   const { data, isLoading, isError } = useExchangeRates(date);
 
   const importantData = data?.filter(item => ['USD', 'EUR'].includes(item.cc));
